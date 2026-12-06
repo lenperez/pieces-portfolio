@@ -22,7 +22,7 @@ export function EnlargedImage({ image, onClose, returnFocus }: {
               <X aria-hidden="true" className="h-5 w-5" />
             </Button>
           </Dialog.Close>
-          <img src={image.image} alt={image.title} className="pointer-events-auto block h-auto w-auto max-h-[calc(100dvh-5rem)] max-w-full object-contain" />
+          <img src={image.image} alt={image.title} decoding="async" className="pointer-events-auto block h-auto w-auto max-h-[calc(100dvh-5rem)] max-w-full object-contain" />
         </Dialog.Content>
       </Dialog.Portal>}
     </Dialog.Root>

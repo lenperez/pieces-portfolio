@@ -340,7 +340,7 @@ function Index() {
                       className="group relative mx-auto flex h-60 w-fit max-w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-none p-0 hover:bg-transparent"
                       aria-label={`Enlarge ${image.title}`}
                     >
-                      <img src={image.src} alt={`${p.name} — ${image.title}`} loading={p.id === "purchasing" && i === 0 ? "eager" : "lazy"} fetchPriority={p.id === "purchasing" && i === 0 ? "high" : "auto"} className="h-full w-auto max-w-full object-contain" />
+                      <img src={image.src} alt={`${p.name} — ${image.title}`} decoding="async" loading={p.id === "purchasing" && i === 0 ? "eager" : "lazy"} fetchPriority={p.id === "purchasing" && i === 0 ? "high" : "auto"} className="h-full w-auto max-w-full object-contain" />
                       <span className="absolute inset-0 flex items-center justify-center bg-primary/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                         <span className="flex items-center gap-2 border border-primary-foreground px-4 py-2 text-xs font-semibold uppercase tracking-widest text-primary-foreground">
                           <Maximize2 aria-hidden="true" className="h-4 w-4" /> Enlarge
@@ -365,7 +365,7 @@ function Index() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-6 sm:gap-y-4 md:gap-x-10">
             <div className="h-32 w-24 shrink-0 overflow-hidden rounded-md bg-muted shadow-md sm:row-span-2 md:h-48 md:w-36">
-              {aboutPhoto && <img src={aboutPhoto} alt="Len Perez as a kid, school photo" className="h-full w-full object-cover" />}
+              {aboutPhoto && <img src={aboutPhoto} alt="Len Perez as a kid, school photo" decoding="async" className="h-full w-full object-cover" />}
             </div>
             <h2 tabIndex={-1} id="about-heading" className="-mb-[0.18em] min-w-0 self-end font-display text-5xl font-extralight leading-none md:text-8xl">About me...</h2>
             <h3 className="col-span-2 font-display text-2xl font-light leading-tight sm:col-span-1 sm:col-start-2 sm:self-start md:text-4xl">Designing human-centered experiences to make lives easier.</h3>
