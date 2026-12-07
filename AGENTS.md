@@ -20,3 +20,5 @@
 - Enlarged images use Radix Dialog for focus containment, background isolation, Escape and focus restoration; never hand-roll modal focus management.
 - Navigation uses disclosure buttons with controlled link panels and moves focus to destination headings after same-page navigation.
 - Separate blue text tokens from filled blue surface tokens so each meets contrast requirements in both themes.
+
+- Import portfolio screenshots explicitly rather than with a wildcard glob so superseded images stay out of deployment output; retain explicit references for intentionally hidden project content.

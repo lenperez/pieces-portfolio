@@ -45,3 +45,7 @@
 ## Accessibility and keyboard review
 - [x] Fix enlarged-image isolation, navigation focus, contrast, and contact announcements.
 - [x] Verify keyboard-only flows, both themes, reduced motion, and phone layout.
+
+## Unused portfolio asset cleanup
+- [x] Replace the blanket screenshot import with explicit references, preserving hidden project content.
+- [x] Verify all visible images and enlarged views still load.
