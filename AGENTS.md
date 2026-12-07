@@ -24,3 +24,4 @@
 - Import portfolio screenshots explicitly rather than with a wildcard glob so superseded images stay out of deployment output; retain explicit references for intentionally hidden project content.
 - Gate project scroll effects with IntersectionObserver using a 100px viewport margin; keep hero layers active so fast scroll jumps still clear them, and disconnect the observer on cleanup.
 - Measure all active scroll layers before writing styles, cache shared rectangles per frame, and remove the previous hero translation from measurements to preserve fade timing without forced read-after-write layout.
+- Scope compositor hints to active scroll effects (opacity for steps, transform and opacity for heroes); release them on observer exit, offscreen hero jumps, and cleanup to avoid persistent GPU memory use.

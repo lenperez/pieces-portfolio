@@ -57,3 +57,7 @@
 ## Batched scroll measurements
 - [x] Separate scroll measurements from style updates and reuse shared title-bar measurements.
 - [x] Test measurement ordering and hero fade timing; verify scrolling on desktop and phone.
+
+## Scoped scroll rendering hints
+- [x] Add compositor hints only to active moving/fading content and release them offscreen and on cleanup.
+- [x] Verify scrolling, sticky titles, enlarged images, and reduced motion on desktop and phone.

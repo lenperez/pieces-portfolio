@@ -54,17 +54,23 @@ it("measures only near-screen project steps, stops on exit, and resumes on reent
   expect(observer.construct).toHaveBeenCalledWith({ rootMargin: "100px 0px" });
   expect(observer.observe).toHaveBeenCalledTimes(2);
   expect(firstRead).not.toHaveBeenCalled();
+  expect(first.style.willChange).toBe("");
   observer.intersect(first, true);
+  expect(first.style.willChange).toBe("opacity");
+  expect(second.style.willChange).toBe("");
   expect(firstRead).toHaveBeenCalledTimes(1);
   observer.scroll();
   expect(firstRead).toHaveBeenCalledTimes(2);
   expect(secondRead).not.toHaveBeenCalled();
   observer.intersect(first, false);
+  expect(first.style.willChange).toBe("");
   observer.scroll();
   expect(firstRead).toHaveBeenCalledTimes(2);
   observer.intersect(first, true);
   expect(firstRead).toHaveBeenCalledTimes(3);
+  expect(first.style.willChange).toBe("opacity");
   unmount();
+  expect(first.style.willChange).toBe("");
   expect(observer.disconnect).toHaveBeenCalledOnce();
 });
 
@@ -79,5 +85,25 @@ it("does not observe or calculate project motion when reduced motion is requeste
   observer.scroll();
   expect(observer.construct).not.toHaveBeenCalled();
   expect(read).not.toHaveBeenCalled();
+  expect(step.style.willChange).toBe("");
   unmount();
+});
+
+it("releases hero rendering hints after a fast jump and restores existing hints on cleanup", () => {
+  const observer = setupObserver();
+  vi.stubGlobal("scrollY", 0);
+  document.body.innerHTML = '<div data-parallax="-0.25" data-parallax-hero data-parallax-fade="0.5" style="will-change: contents"></div>';
+  const hero = document.querySelector("div");
+  if (!hero) throw new Error("Missing test hero");
+  const { unmount } = renderHook(() => useParallax());
+  expect(hero.style.willChange).toBe("transform, opacity");
+  vi.stubGlobal("scrollY", 2000);
+  observer.scroll();
+  expect(hero.style.opacity).toBe("0");
+  expect(hero.style.willChange).toBe("contents");
+  vi.stubGlobal("scrollY", 0);
+  observer.scroll();
+  expect(hero.style.willChange).toBe("transform, opacity");
+  unmount();
+  expect(hero.style.willChange).toBe("contents");
 });

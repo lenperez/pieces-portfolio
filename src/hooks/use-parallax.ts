@@ -7,6 +7,10 @@ export function useParallax() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax], [data-fade-scroll]"));
+    const originalHints = new Map(elements.map((el) => [el, el.style.willChange]));
+    const releaseHint = (el: HTMLElement) => {
+      el.style.willChange = originalHints.get(el) ?? "";
+    };
     // Keep the three hero layers active so a fast jump still clears their opacity.
     const heroes = elements.filter((el) => el.dataset["parallaxHero"] !== undefined);
     const active = new Set<HTMLElement>();
@@ -39,14 +43,14 @@ export function useParallax() {
         return rect;
       };
       const headerHeight = () => header ? measure(header).height || 76 : 76;
-      const writes: { el: HTMLElement; opacity?: string; transform?: string }[] = [];
+      const writes: { el: HTMLElement; opacity?: string; transform?: string; willChange: string }[] = [];
       // Measure every active layer before applying any styles; shared bars are read once.
       [...heroes, ...active].forEach((el) => {
         const speed = Number(el.dataset["parallax"]) * factor;
         if (el.dataset["parallaxHero"] !== undefined) {
           const y = scrollY;
           if (y > vh * 1.2) {
-            writes.push({ el, opacity: "0" });
+            writes.push({ el, opacity: "0", willChange: originalHints.get(el) ?? "" });
             return;
           }
           const offset = y * speed;
@@ -58,10 +62,10 @@ export function useParallax() {
             // The measured rect still includes the previous frame's translation.
             const initialTop = r.top + y - (heroOffsets.get(el) ?? 0);
             const span = Math.max(1, initialTop - headerH);
-            writes.push({ el, transform, opacity: String(Math.max(0, Math.min(1, 1 - 3 * y * (1 - speed) / span))) });
+            writes.push({ el, transform, opacity: String(Math.max(0, Math.min(1, 1 - 3 * y * (1 - speed) / span))), willChange: "transform, opacity" });
           } else {
             const fadeSpan = vh * Number(fadeAttr || 0.5);
-            writes.push({ el, transform, opacity: String(Math.max(0, 1 - y / fadeSpan)) });
+            writes.push({ el, transform, opacity: String(Math.max(0, 1 - y / fadeSpan)), willChange: "transform, opacity" });
           }
           heroOffsets.set(el, offset);
           return;
@@ -73,7 +77,7 @@ export function useParallax() {
           const bar = bars.get(el);
           const barBottom = bar ? measure(bar).bottom : headerHeight();
           const fadeOut = Math.min(1, Math.max(0, (r.bottom - barBottom) / Math.max(1, r.height)));
-          writes.push({ el, opacity: String(Math.min(fadeIn, fadeOut)) });
+          writes.push({ el, opacity: String(Math.min(fadeIn, fadeOut)), willChange: "opacity" });
           return;
         }
         const parent = el.parentElement;
@@ -82,9 +86,10 @@ export function useParallax() {
         if (r.bottom < -100 || r.top > vh + 100) return;
         const offset = (r.top + r.height / 2 - vh / 2) * speed;
         const y = Math.max(-MAX, Math.min(MAX, offset));
-        writes.push({ el, transform: `translate3d(0, ${y}px, 0)` });
+        writes.push({ el, transform: `translate3d(0, ${y}px, 0)`, willChange: "transform" });
       });
-      writes.forEach(({ el, opacity, transform }) => {
+      writes.forEach(({ el, opacity, transform, willChange }) => {
+        if (el.style.willChange !== willChange) el.style.willChange = willChange;
         if (transform !== undefined) el.style.transform = transform;
         if (opacity !== undefined) el.style.opacity = opacity;
       });
@@ -96,7 +101,10 @@ export function useParallax() {
       entries.forEach((entry) => {
         targets.get(entry.target)?.forEach((el) => {
           if (entry.isIntersecting) active.add(el);
-          else active.delete(el);
+          else {
+            active.delete(el);
+            releaseHint(el);
+          }
         });
       });
       on();
@@ -111,6 +119,7 @@ export function useParallax() {
     return () => {
       cancelAnimationFrame(frame);
       observer?.disconnect();
+      elements.forEach(releaseHint);
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
     };
