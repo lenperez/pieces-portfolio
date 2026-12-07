@@ -53,3 +53,7 @@
 ## Visible-content scroll optimization
 - [x] Limit project motion calculations to content within 100px of the screen while preserving hero fades.
 - [x] Test observer entry, exit, cleanup, and reduced motion; verify scrolling on desktop and phone.
+
+## Batched scroll measurements
+- [x] Separate scroll measurements from style updates and reuse shared title-bar measurements.
+- [x] Test measurement ordering and hero fade timing; verify scrolling on desktop and phone.
