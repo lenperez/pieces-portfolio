@@ -49,3 +49,7 @@
 ## Unused portfolio asset cleanup
 - [x] Replace the blanket screenshot import with explicit references, preserving hidden project content.
 - [x] Verify all visible images and enlarged views still load.
+
+## Visible-content scroll optimization
+- [x] Limit project motion calculations to content within 100px of the screen while preserving hero fades.
+- [x] Test observer entry, exit, cleanup, and reduced motion; verify scrolling on desktop and phone.

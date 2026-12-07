@@ -6,11 +6,24 @@ export function useParallax() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax], [data-fade-scroll]"));
+    // Keep the three hero layers active so a fast jump still clears their opacity.
+    const heroes = elements.filter((el) => el.dataset["parallaxHero"] !== undefined);
+    const active = new Set<HTMLElement>();
+    const targets = new Map<Element, HTMLElement[]>();
+    elements.forEach((el) => {
+      if (el.dataset["parallaxHero"] !== undefined) return;
+      const target = el.dataset["fadeScroll"] !== undefined ? el : el.parentElement;
+      if (!target) return;
+      const group = targets.get(target) ?? [];
+      group.push(el);
+      targets.set(target, group);
+    });
     const update = () => {
       frame = 0;
       const vh = window.innerHeight;
       const factor = window.innerWidth < 768 ? 0.5 : 1;
-      document.querySelectorAll<HTMLElement>("[data-parallax], [data-fade-scroll]").forEach((el) => {
+      [...heroes, ...active].forEach((el) => {
         const speed = Number(el.dataset["parallax"]) * factor;
         if (el.dataset["parallaxHero"] !== undefined) {
           const y = window.scrollY;
@@ -54,11 +67,25 @@ export function useParallax() {
     const on = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        targets.get(entry.target)?.forEach((el) => {
+          if (entry.isIntersecting) active.add(el);
+          else active.delete(el);
+        });
+      });
+      on();
+    }, { rootMargin: "100px 0px" });
+    targets.forEach((group, target) => {
+      if (observer) observer.observe(target);
+      else group.forEach((el) => active.add(el));
+    });
     update();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
     return () => {
       cancelAnimationFrame(frame);
+      observer?.disconnect();
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
     };

@@ -22,3 +22,4 @@
 - Separate blue text tokens from filled blue surface tokens so each meets contrast requirements in both themes.
 
 - Import portfolio screenshots explicitly rather than with a wildcard glob so superseded images stay out of deployment output; retain explicit references for intentionally hidden project content.
+- Gate project scroll effects with IntersectionObserver using a 100px viewport margin; keep hero layers active so fast scroll jumps still clear them, and disconnect the observer on cleanup.
