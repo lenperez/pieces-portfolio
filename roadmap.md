@@ -61,3 +61,7 @@
 ## Scoped scroll rendering hints
 - [x] Add compositor hints only to active moving/fading content and release them offscreen and on cleanup.
 - [x] Verify scrolling, sticky titles, enlarged images, and reduced motion on desktop and phone.
+
+## Local font loading
+- [x] Self-host and preload one Archivo variable font covering weights 200–700, with its license.
+- [x] Remove Google Fonts requests and verify every weight and layout on desktop, tablet, and phone.
