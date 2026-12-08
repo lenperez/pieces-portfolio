@@ -31,7 +31,7 @@ it("opening an image isolates background content and Escape returns focus", asyn
   const trigger = screen.getByRole("button", { name: "Enlarge Complete Site Redesign" });
   act(() => trigger.focus());
   fireEvent.click(trigger);
-  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  expect(await screen.findByRole("dialog")).toBeInTheDocument();
   expect(document.querySelector("main")?.closest('[aria-hidden="true"]')).not.toBeNull();
   fireEvent.keyDown(screen.getByRole("button", { name: "Close enlarged image" }), { key: "Escape" });
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

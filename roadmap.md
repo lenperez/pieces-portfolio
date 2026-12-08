@@ -65,3 +65,7 @@
 ## Local font loading
 - [x] Self-host and preload one Archivo variable font covering weights 200–700, with its license.
 - [x] Remove Google Fonts requests and verify every weight and layout on desktop, tablet, and phone.
+
+## On-demand enlarged-image viewer
+- [x] Load the enlarged-image viewer only after a visitor chooses an image.
+- [x] Verify deferred loading, keyboard focus restoration, Escape, and image display on desktop and phone.

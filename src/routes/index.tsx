@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createFileRoute } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -8,7 +8,6 @@ import analyticsImage from "@/assets/work/pp-analytics-upload.png.asset.json";
 import resume from "@/assets/resume.pdf.asset.json";
 import graingerComplete from "@/assets/work/gr-hifi-complete.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { EnlargedImage } from "@/components/EnlargedImage";
 import { ContactForm } from "@/components/ContactForm";
 import { useParallax } from "@/hooks/use-parallax";
 import grAdvancedImage from "@/assets/work/gr-advanced.png";
@@ -37,6 +36,10 @@ import uiMdSynopsisUploadImage from "@/assets/work/ui-md-synopsis-upload.png";
 import uiMdWireframeUploadImage from "@/assets/work/ui-md-wireframe-upload.png";
 import uiPpPaintImage from "@/assets/work/ui-pp-paint.png";
 import uiPpSynopsisImage from "@/assets/work/ui-pp-synopsis.png";
+
+const EnlargedImage = lazy(() =>
+  import("@/components/EnlargedImage").then((module) => ({ default: module.EnlargedImage })),
+);
 
 const aboutPhotos = Object.values(
   import.meta.glob<{ url: string }>("@/assets/about/*.asset.json", { eager: true, import: "default" }),
@@ -157,6 +160,7 @@ function Index() {
   const headerRef = useRef<HTMLElement>(null);
   useParallax();
   const [zoom, setZoom] = useState<Step | null>(null);
+  const [hasOpenedImage, setHasOpenedImage] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -186,6 +190,7 @@ function Index() {
   }, []);
   function openZoom(s: Step) {
     zoomReturnFocusRef.current = document.activeElement as HTMLElement | null;
+    setHasOpenedImage(true);
     setZoom(s);
   }
   useEffect(() => {
@@ -435,7 +440,11 @@ function Index() {
         </div>
       </footer>
 
-      <EnlargedImage image={zoom} onClose={() => setZoom(null)} returnFocus={zoomReturnFocusRef} />
+      {hasOpenedImage && (
+        <Suspense fallback={null}>
+          <EnlargedImage image={zoom} onClose={() => setZoom(null)} returnFocus={zoomReturnFocusRef} />
+        </Suspense>
+      )}
     </div>
   );
 }
