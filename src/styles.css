@@ -27,6 +27,7 @@
  */
 
 @theme inline {
+  --container-6xl: var(--content-width);
   --font-display: "Archivo", "Helvetica Neue", sans-serif;
   --font-sans: "Archivo", "Helvetica Neue", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
@@ -61,22 +62,18 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
+  /* Existing layout values: shared names keep the current first-paint geometry. */
+  --content-width: 72rem;
+  --project-header-fallback: 72px;
+  --hero-header-fallback: 76px;
+  --label-size: 11px;
+  --label-tracking: 0.18em;
+  --intro-duration: 0.9s;
+  --intro-delay: 1s;
+  --hero-body-delay: 1.15s;
   --radius: 0rem;
   --background: oklch(0.99 0.002 250);
   --foreground: oklch(0.22 0.03 255);
@@ -102,19 +99,6 @@
   --border: oklch(0.9 0.01 250);
   --input: oklch(0.9 0.01 250);
   --ring: oklch(0.36 0.09 250);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
 .dark {
@@ -142,19 +126,6 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 18%);
   --ring: oklch(0.62 0.1 245);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
 @layer base {
@@ -169,11 +140,8 @@
 }
 
 @layer components {
-  .section-tag {
-    @apply inline-block bg-primary px-3 py-1 font-display text-xl font-light uppercase tracking-tight text-primary-foreground md:text-2xl;
-  }
   .label {
-    @apply font-display text-[11px] font-bold uppercase tracking-[0.18em] text-primary-text;
+    @apply font-display small-label text-primary-text;
   }
 }
 
@@ -189,7 +157,7 @@
 }
 
 .fade-rise {
-  animation: fade-rise 0.9s ease-out 1s both;
+  animation: fade-rise var(--intro-duration) ease-out var(--intro-delay) both;
 }
 
 @keyframes fade-in {
@@ -202,19 +170,11 @@
 }
 
 .fade-in {
-  animation: fade-in 0.9s ease-out both;
+  animation: fade-in var(--intro-duration) ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-rise {
-    animation: none;
-  }
+  .fade-in, .fade-rise { animation: none; }
 }
 
 @layer base {
@@ -236,3 +196,17 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
+
+@utility small-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+@utility navigation-link {
+  @apply hover:bg-primary hover:text-primary-foreground;
+}
+@utility navigation-design-link {
+  @apply hover:bg-ui-title hover:text-ui-title-foreground;
+}
+.hero-body { animation-delay: var(--hero-body-delay); }

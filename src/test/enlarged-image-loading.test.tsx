@@ -5,7 +5,7 @@ import { Route } from "@/routes/index";
 
 const enlargedImageRender = vi.hoisted(() => vi.fn());
 
-vi.mock("@/components/EnlargedImage", () => ({
+vi.mock("@/components/overlays/EnlargedImage", () => ({
   EnlargedImage: () => {
     enlargedImageRender();
     return <div data-testid="deferred-enlarged-image" />;

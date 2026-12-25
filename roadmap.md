@@ -69,3 +69,12 @@
 ## On-demand enlarged-image viewer
 - [x] Load the enlarged-image viewer only after a visitor chooses an image.
 - [x] Verify deferred loading, keyboard focus restoration, Escape, and image display on desktop and phone.
+
+## Code hygiene and export readiness
+- [x] Audit the full prototype and approve the refactoring plan.
+- [x] Capture baseline appearance and interactions across themes and screen sizes.
+- [ ] Modularize portfolio views, typed content and navigation hooks without visual changes.
+- [ ] Preserve asset bytes and make hosted media portable for external development.
+- [ ] Consolidate tokens, contact types and remove unused code, packages and assets.
+- [ ] Document local setup, preview, architecture and remaining integration TODOs.
+- [ ] Verify visual equivalence, interactions, tests, lint, types and clean export build.

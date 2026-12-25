@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveTheme } from "@/components/ThemeToggle";
+import { resolveTheme } from "@/lib/theme";
 
 describe("resolveTheme", () => {
   it("follows the browser when no choice is stored", () => {

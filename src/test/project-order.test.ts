@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allProjects } from "@/routes/index";
+import { allProjects } from "@/data/projects";
 
 describe("Portfolio project order", () => {
   it("moves project 4's first step ahead of project 1's original first step", () => {
