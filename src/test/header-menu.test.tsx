@@ -60,7 +60,7 @@ it("opens the Case Studies menu while the pointer is over it and closes it after
 
 it("opens the UX/UI Design menu when its button is focused with the keyboard", () => {
   const { unmount } = renderPage();
-  const { wrapper, button } = dropdown("UX/UI Design");
+  const { button } = dropdown("UX/UI Design");
 
   expect(button.getAttribute("aria-expanded")).toBe("false");
   fireEvent.focusIn(button);

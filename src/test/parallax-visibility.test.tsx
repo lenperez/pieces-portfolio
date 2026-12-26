@@ -23,14 +23,22 @@ function setupObserver() {
     disconnect = disconnect;
   }
   vi.stubGlobal("IntersectionObserver", Observer);
-  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { scheduled = callback; return 1; });
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+    scheduled = callback;
+    return 1;
+  });
   vi.stubGlobal("cancelAnimationFrame", vi.fn());
   vi.stubGlobal("innerHeight", 852);
   vi.stubGlobal("matchMedia", () => ({ matches: false }));
   return {
-    observe, disconnect, construct,
+    observe,
+    disconnect,
+    construct,
     intersect(target: Element, isIntersecting: boolean) {
-      notify?.([{ target, isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver);
+      notify?.(
+        [{ target, isIntersecting } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
       scheduled?.(0);
       scheduled = undefined;
     },
@@ -44,11 +52,14 @@ function setupObserver() {
 
 it("measures only near-screen project steps, stops on exit, and resumes on reentry", () => {
   const observer = setupObserver();
-  document.body.innerHTML = '<article data-fade-scroll></article><article data-fade-scroll></article>';
+  document.body.innerHTML =
+    "<article data-fade-scroll></article><article data-fade-scroll></article>";
   const first = document.querySelector("article");
   const second = document.querySelectorAll("article")[1];
   if (!first || !second) throw new Error("Missing test steps");
-  const firstRead = vi.spyOn(first, "getBoundingClientRect").mockReturnValue({ top: 200, bottom: 440, height: 240 } as DOMRect);
+  const firstRead = vi
+    .spyOn(first, "getBoundingClientRect")
+    .mockReturnValue({ top: 200, bottom: 440, height: 240 } as DOMRect);
   const secondRead = vi.spyOn(second, "getBoundingClientRect");
   const { unmount } = renderHook(() => useParallax());
   expect(observer.construct).toHaveBeenCalledWith({ rootMargin: "100px 0px" });
@@ -77,7 +88,7 @@ it("measures only near-screen project steps, stops on exit, and resumes on reent
 it("does not observe or calculate project motion when reduced motion is requested", () => {
   const observer = setupObserver();
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
-  document.body.innerHTML = '<article data-fade-scroll></article>';
+  document.body.innerHTML = "<article data-fade-scroll></article>";
   const step = document.querySelector("article");
   if (!step) throw new Error("Missing test step");
   const read = vi.spyOn(step, "getBoundingClientRect");
@@ -92,7 +103,8 @@ it("does not observe or calculate project motion when reduced motion is requeste
 it("releases hero rendering hints after a fast jump and restores existing hints on cleanup", () => {
   const observer = setupObserver();
   vi.stubGlobal("scrollY", 0);
-  document.body.innerHTML = '<div data-parallax="-0.25" data-parallax-hero data-parallax-fade="0.5" style="will-change: contents"></div>';
+  document.body.innerHTML =
+    '<div data-parallax="-0.25" data-parallax-hero data-parallax-fade="0.5" style="will-change: contents"></div>';
   const hero = document.querySelector("div");
   if (!hero) throw new Error("Missing test hero");
   const { unmount } = renderHook(() => useParallax());

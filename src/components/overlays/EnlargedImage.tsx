@@ -36,7 +36,7 @@ export function EnlargedImage({ image, onClose, returnFocus }: EnlargedImageProp
                 type="button"
                 size="icon"
                 aria-label="Close enlarged image"
-                className="pointer-events-auto fixed right-4 top-4 z-10 h-11 w-11 rounded-full bg-background text-foreground navigation-link"
+                className="pointer-events-auto fixed right-4 top-4 z-10 h-11 w-11 rounded-full bg-background text-foreground hover:bg-primary hover:text-primary-foreground"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </Button>

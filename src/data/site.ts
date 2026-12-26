@@ -13,6 +13,7 @@ export const pageMeta = [
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
 ];
+
 export const site = {
   name: "Len Perez",
   resumeUrl: "/LenPerez_UXresume.pdf",

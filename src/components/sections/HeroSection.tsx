@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+
 export function HeroSection() {
   return (
     <section className="mx-auto flex min-h-[calc(100svh-var(--header-height,var(--hero-header-fallback)))] max-w-6xl flex-col justify-end px-6 pb-20">
@@ -21,10 +22,7 @@ export function HeroSection() {
         </p>
       </div>
       <div data-parallax="-0.25" data-parallax-hero="" data-parallax-fade="0.5">
-        <p
-          className="hero-body fade-rise mt-10 max-w-xl pl-2 text-lg font-light text-muted-foreground sm:pl-5"
-         
-        >
+        <p className="hero-body fade-rise mt-10 max-w-xl pl-2 text-lg font-light text-muted-foreground sm:pl-5">
           {site.hero.body}
         </p>
       </div>

@@ -5,6 +5,7 @@ import photo3 from "@/assets/about/4th_grade.jpg";
 import photo4 from "@/assets/about/5th_grade.jpg";
 import photo5 from "@/assets/about/6th_grade.jpg";
 import photo6 from "@/assets/about/7th_grade.jpg";
+
 export const aboutPhotos = [photo0, photo1, photo2, photo3, photo4, photo5, photo6];
 export const about = {
   title: "About me...",

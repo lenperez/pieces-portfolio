@@ -25,3 +25,8 @@
 - Gate project scroll effects with IntersectionObserver using a 100px viewport margin; keep hero layers active so fast scroll jumps still clear them, and disconnect the observer on cleanup.
 - Measure all active scroll layers before writing styles, cache shared rectangles per frame, and remove the previous hero translation from measurements to preserve fade timing without forced read-after-write layout.
 - Scope compositor hints to active scroll effects (opacity for steps, transform and opacity for heroes); release them on observer exit, offscreen hero jumps, and cleanup to avoid persistent GPU memory use.
+
+- Structure: content lives in typed files under src/data, views in src/components/{layout,sections,projects,contact,overlays}, shared controls in components/ui, behavior in src/hooks; src/routes/index.tsx only assembles them — so copy and layout can change independently.
+- Keep site media as real files in the repository (src/assets, public), not Lovable-hosted .asset.json pointers — the site must run from a plain clone outside Lovable.
+- Shared layout, label and intro-timing values are named once in :root in src/styles.css; scroll-effect values are constants in use-parallax.ts — so visual tuning happens in one place.
+- `npm run preview` builds for Node through scripts/preview.mjs because the default build targets the Lovable host, which `vite preview` cannot serve.

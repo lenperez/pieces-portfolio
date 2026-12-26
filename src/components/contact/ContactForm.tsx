@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { sendContact } from "@/lib/contact.functions";
 import {
@@ -10,20 +10,18 @@ import {
 } from "@/lib/contact.schema";
 import { Button } from "@/components/ui/button";
 
-type Errors = ContactErrors;
-
 export function ContactForm() {
   const send = useServerFn(sendContact);
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<ContactErrors>({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const parsed = contactSchema.safeParse(Object.fromEntries(fd));
     if (!parsed.success) {
-      const errs: Errors = {};
+      const errs: ContactErrors = {};
       for (const issue of parsed.error.issues) {
         const field = issue.path[0];
         if (isContactField(field)) errs[field] ??= issue.message;
@@ -59,7 +57,7 @@ export function ContactForm() {
   const field =
     "mt-2 block w-full border-0 border-b border-primary-foreground/50 bg-transparent px-0 py-2 text-lg font-light text-primary-foreground placeholder:text-primary-foreground focus:border-primary-foreground";
   const label = "sr-only";
-  const err = (k: keyof Errors) =>
+  const err = (k: keyof ContactErrors) =>
     errors[k] && (
       <p
         id={`contact-${k}-error`}

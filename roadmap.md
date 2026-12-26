@@ -73,8 +73,8 @@
 ## Code hygiene and export readiness
 - [x] Audit the full prototype and approve the refactoring plan.
 - [x] Capture baseline appearance and interactions across themes and screen sizes.
-- [ ] Modularize portfolio views, typed content and navigation hooks without visual changes.
-- [ ] Preserve asset bytes and make hosted media portable for external development.
-- [ ] Consolidate tokens, contact types and remove unused code, packages and assets.
-- [ ] Document local setup, preview, architecture and remaining integration TODOs.
-- [ ] Verify visual equivalence, interactions, tests, lint, types and clean export build.
+- [x] Modularize portfolio views, typed content and navigation hooks without visual changes.
+- [x] Preserve asset bytes and make hosted media portable for external development.
+- [x] Consolidate tokens, contact types and remove unused code, packages and assets.
+- [x] Document local setup, preview, architecture and remaining integration TODOs.
+- [x] Verify visual equivalence, interactions, tests, lint, types and clean export build.

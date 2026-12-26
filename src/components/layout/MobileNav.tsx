@@ -1,30 +1,32 @@
 import { comingSoon, groups } from "@/data/navigation";
 import type { SectionNavigation } from "@/hooks/use-section-navigation";
+
 interface MobileNavProps {
   onNavigate: SectionNavigation;
 }
+
 export function MobileNav({ onNavigate }: MobileNavProps) {
   return (
     <div
       id="mobile-navigation"
       className="max-h-[80svh] overflow-auto border-t border-border bg-background shadow-lg sm:hidden"
     >
-      {groups.map((g) => (
-        <div key={g.label}>
+      {groups.map((group) => (
+        <div key={group.label}>
           <div className="border-b border-border px-6 pb-2 pt-4 small-label text-muted-foreground">
-            {g.label}
+            {group.label}
           </div>
-          {g.items.map((p) => (
+          {group.items.map((project) => (
             <a
-              key={p.id}
-              href={`#${p.id}`}
-              onClick={(event) => onNavigate(event, p.id)}
-              className={`block border-b border-border px-6 py-4 text-sm font-semibold uppercase tracking-widest text-foreground ${g.label === "UX/UI Design" ? "navigation-design-link" : "navigation-link"}`}
+              key={project.id}
+              href={`#${project.id}`}
+              onClick={(event) => onNavigate(event, project.id)}
+              className={`block border-b border-border px-6 py-4 text-sm font-semibold uppercase tracking-widest text-foreground ${group.label === "UX/UI Design" ? "navigation-design-link" : "navigation-link"}`}
             >
-              {p.name}
+              {project.name}
             </a>
           ))}
-          {g.label === "Case Studies" &&
+          {group.label === "Case Studies" &&
             comingSoon.map((name) => (
               <span
                 key={name}

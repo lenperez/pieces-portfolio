@@ -3,11 +3,22 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 import { Route } from "@/routes/index";
 
-vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+vi.stubGlobal(
+  "ResizeObserver",
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+);
 const Index = Route.options.component as React.ComponentType;
 afterEach(cleanup);
 function renderPage() {
-  return render(<QueryClientProvider client={new QueryClient()}><Index /></QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Index />
+    </QueryClientProvider>,
+  );
 }
 
 it("Escape closes each header disclosure and restores focus to its trigger", () => {
@@ -33,7 +44,9 @@ it("opening an image isolates background content and Escape returns focus", asyn
   fireEvent.click(trigger);
   expect(await screen.findByRole("dialog")).toBeInTheDocument();
   expect(document.querySelector("main")?.closest('[aria-hidden="true"]')).not.toBeNull();
-  fireEvent.keyDown(screen.getByRole("button", { name: "Close enlarged image" }), { key: "Escape" });
+  fireEvent.keyDown(screen.getByRole("button", { name: "Close enlarged image" }), {
+    key: "Escape",
+  });
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   await waitFor(() => expect(document.activeElement).toBe(trigger));
 });

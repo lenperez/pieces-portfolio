@@ -5,4 +5,11 @@ dist
 pnpm-lock.yaml
 package-lock.json
 bun.lock
-routeTree.gen.ts
+src/routeTree.gen.ts
+.oj-cache
+.tanstack
+.lovable
+drizzle
+drizzle.config.ts
+src/integrations/supabase
+*.md

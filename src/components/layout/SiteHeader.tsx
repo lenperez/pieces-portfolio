@@ -9,6 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useNavDropdown } from "@/hooks/use-nav-dropdown";
 import { useHeaderHeight } from "@/hooks/use-header-height";
 import { useSectionNavigation } from "@/hooks/use-section-navigation";
+
 export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLButtonElement>(null);

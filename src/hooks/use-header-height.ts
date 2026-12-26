@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from "react";
+
 export function useHeaderHeight(headerRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const header = headerRef.current;

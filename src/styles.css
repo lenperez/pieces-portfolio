@@ -69,6 +69,7 @@
   --content-width: 72rem;
   --project-header-fallback: 72px;
   --hero-header-fallback: 76px;
+  --contact-header-offset: 4.25rem;
   --label-size: 11px;
   --label-tracking: 0.18em;
   --intro-duration: 0.9s;
@@ -174,7 +175,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in, .fade-rise { animation: none; }
+  .fade-in,
+  .fade-rise {
+    animation: none;
+  }
 }
 
 @layer base {
@@ -193,7 +197,13 @@
     opacity: 1 !important;
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -209,4 +219,6 @@
 @utility navigation-design-link {
   @apply hover:bg-ui-title hover:text-ui-title-foreground;
 }
-.hero-body { animation-delay: var(--hero-body-delay); }
+.hero-body {
+  animation-delay: var(--hero-body-delay);
+}

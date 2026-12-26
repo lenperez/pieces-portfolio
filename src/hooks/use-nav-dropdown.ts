@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { NavigationGroup } from "@/types/portfolio";
+
 type DropdownLabel = NavigationGroup["label"];
+
 const CLOSE_DELAY_MS = 150;
 export function useNavDropdown() {
   const [openDropdown, setOpenDropdown] = useState<DropdownLabel | null>(null);
-  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverTimer = useRef<number | null>(null);
   function openDropdownNow(label: DropdownLabel) {
     if (hoverTimer.current !== null) {
       window.clearTimeout(hoverTimer.current);
@@ -45,4 +47,5 @@ export function useNavDropdown() {
   }, [openDropdown]);
   return { openDropdown, setOpenDropdown, openDropdownNow, closeDropdownSoon };
 }
+
 export type NavDropdownState = ReturnType<typeof useNavDropdown>;

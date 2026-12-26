@@ -1,9 +1,11 @@
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
+
 interface ResumeLinkProps {
   mobile?: boolean;
 }
+
 export function ResumeLink({ mobile = false }: ResumeLinkProps) {
   if (mobile)
     return (

@@ -1,10 +1,11 @@
 import { site } from "@/data/site";
 import { ContactForm } from "@/components/contact/ContactForm";
+
 export function ContactSection() {
   return (
     <footer
       id="contact"
-      className="flex min-h-[calc(100svh-4.25rem)] scroll-mt-[var(--header-height,var(--project-header-fallback))] items-center bg-primary py-16 text-primary-foreground"
+      className="flex min-h-[calc(100svh-var(--contact-header-offset))] scroll-mt-[var(--header-height,var(--project-header-fallback))] items-center bg-primary py-16 text-primary-foreground"
     >
       <div className="mx-auto w-full max-w-6xl px-6">
         <h2

@@ -1,11 +1,13 @@
 import { flushSync } from "react-dom";
 import type { MouseEvent, RefObject } from "react";
+
 export type SectionNavigation = (event: MouseEvent<HTMLAnchorElement>, id: string) => void;
+
 export function useSectionNavigation(
   headerRef: RefObject<HTMLElement | null>,
   closeMenus: () => void,
 ): SectionNavigation {
-  function navigateToSection(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  function navigateToSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
     event.preventDefault();
     flushSync(() => {
       closeMenus();

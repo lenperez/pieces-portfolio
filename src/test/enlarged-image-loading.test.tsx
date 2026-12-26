@@ -12,14 +12,25 @@ vi.mock("@/components/overlays/EnlargedImage", () => ({
   },
 }));
 
-vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+vi.stubGlobal(
+  "ResizeObserver",
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+);
 const Index = Route.options.component as React.ComponentType;
 
 beforeEach(() => enlargedImageRender.mockClear());
 afterEach(cleanup);
 
 function renderPage() {
-  return render(<QueryClientProvider client={new QueryClient()}><Index /></QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Index />
+    </QueryClientProvider>,
+  );
 }
 
 it("loads the enlarged-image viewer only after an image is selected", async () => {

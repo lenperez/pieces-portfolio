@@ -28,6 +28,7 @@ import uiPpPaintImage from "@/assets/work/ui-pp-paint.png";
 import uiPpSynopsisImage from "@/assets/work/ui-pp-synopsis.png";
 
 import type { Project, DisplayProject } from "@/types/portfolio";
+
 const projects: Project[] = [
   {
     id: "purchasing",
@@ -199,6 +200,7 @@ const projects: Project[] = [
 
 const uiProjects: Project[] = [
   {
+    // Hidden on purpose: remove `hidden` and add it to `numbers` and `displayOrder` to restore it.
     id: "ui-grainger",
     hidden: true,
     name: "Grainger",
@@ -239,15 +241,16 @@ const uiProjects: Project[] = [
   },
 ];
 
-// Hidden work stays referenced intentionally so it can be restored later.
-export const hiddenProjects = uiProjects.filter((project) => project.hidden);
+/** Fixed display numbers, so removing or hiding a project never renumbers the others. */
 const numbers: Record<string, string> = {
   purchasing: "01",
   grainger: "02",
   "press-ganey": "03",
   "ui-medtronic": "04",
 };
+/** Order on the page, independent of the menu a project appears in. */
 const displayOrder = ["purchasing", "grainger", "press-ganey", "ui-medtronic"];
+
 export const allProjects: DisplayProject[] = [...projects, ...uiProjects]
   .filter((project) => !project.hidden && project.steps.length > 0)
   .map((project) => {
@@ -263,4 +266,5 @@ export const allProjects: DisplayProject[] = [...projects, ...uiProjects]
     };
   })
   .sort((a, b) => displayOrder.indexOf(a.id) - displayOrder.indexOf(b.id));
+
 export const firstProjectImage = uiPpSynopsisImage;

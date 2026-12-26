@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Users, Layers, Lightbulb, BarChart3 } from "lucide-react";
 import { about, aboutPhotos } from "@/data/about";
+
 const icons = { research: Users, strategy: Layers, design: Lightbulb, analytics: BarChart3 };
 export function AboutSection() {
   const [aboutPhoto, setAboutPhoto] = useState<string | null>(null);

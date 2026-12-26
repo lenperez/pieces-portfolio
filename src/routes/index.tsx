@@ -9,11 +9,13 @@ import { allProjects, firstProjectImage } from "@/data/projects";
 import { pageMeta } from "@/data/site";
 import { useParallax } from "@/hooks/use-parallax";
 import type { EnlargedImageSelection } from "@/types/portfolio";
+
 const EnlargedImage = lazy(() =>
   import("@/components/overlays/EnlargedImage").then((module) => ({
     default: module.EnlargedImage,
   })),
 );
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: pageMeta,

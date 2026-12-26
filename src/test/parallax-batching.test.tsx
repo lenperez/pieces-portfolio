@@ -10,7 +10,8 @@ afterEach(() => {
 
 it("reads all active steps before writing opacity and measures their shared bar once per frame", () => {
   vi.stubGlobal("IntersectionObserver", undefined);
-  document.body.innerHTML = '<section><div class="sticky"></div><div><article data-fade-scroll></article><article data-fade-scroll></article></div></section>';
+  document.body.innerHTML =
+    '<section><div class="sticky"></div><div><article data-fade-scroll></article><article data-fade-scroll></article></div></section>';
   const bar = document.querySelector(".sticky");
   const steps = Array.from(document.querySelectorAll("article"));
   if (!bar || steps.length !== 2) throw new Error("Missing test project");
@@ -24,7 +25,9 @@ it("reads all active steps before writing opacity and measures their shared bar 
       events.push("read");
       return { top: 0, bottom: 200, height: 200 } as DOMRect;
     });
-    vi.spyOn(step.style, "opacity", "set").mockImplementation(() => { events.push("write"); });
+    vi.spyOn(step.style, "opacity", "set").mockImplementation(() => {
+      events.push("write");
+    });
   });
   const { unmount } = renderHook(() => useParallax());
   expect(barRead).toHaveBeenCalledOnce();
@@ -37,9 +40,13 @@ it("preserves hero fade timing by subtracting the previous translation, not the 
   vi.stubGlobal("innerHeight", 1800);
   vi.stubGlobal("scrollY", 0);
   let scheduled: FrameRequestCallback | undefined;
-  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { scheduled = callback; return 1; });
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+    scheduled = callback;
+    return 1;
+  });
   vi.stubGlobal("cancelAnimationFrame", vi.fn());
-  document.body.innerHTML = '<header></header><h1 data-parallax="-1" data-parallax-hero data-parallax-fade="header"></h1>';
+  document.body.innerHTML =
+    '<header></header><h1 data-parallax="-1" data-parallax-hero data-parallax-fade="header"></h1>';
   const header = document.querySelector("header");
   const hero = document.querySelector("h1");
   if (!header || !hero) throw new Error("Missing test hero");
@@ -49,7 +56,12 @@ it("preserves hero fade timing by subtracting the previous translation, not the 
     return { top: 700 - window.scrollY + previousOffset } as DOMRect;
   });
   const { unmount } = renderHook(() => useParallax());
-  for (const [scroll, opacity] of [[25, 0.75], [50, 0.5], [100, 0], [0, 1]]) {
+  for (const [scroll, opacity] of [
+    [25, 0.75],
+    [50, 0.5],
+    [100, 0],
+    [0, 1],
+  ]) {
     vi.stubGlobal("scrollY", scroll);
     window.dispatchEvent(new Event("scroll"));
     scheduled?.(0);

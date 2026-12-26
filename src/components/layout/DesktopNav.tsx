@@ -4,10 +4,12 @@ import { ResumeLink } from "./ResumeLink";
 import { ThemeToggle } from "./ThemeToggle";
 import type { NavDropdownState } from "@/hooks/use-nav-dropdown";
 import type { SectionNavigation } from "@/hooks/use-section-navigation";
+
 interface DesktopNavProps {
   dropdown: NavDropdownState;
   onNavigate: SectionNavigation;
 }
+
 export function DesktopNav({ dropdown, onNavigate }: DesktopNavProps) {
   return (
     <div className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground sm:flex">
